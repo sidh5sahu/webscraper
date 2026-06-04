@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Web Scraper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Web Scrape <span>Studio</span></h1>
+            <p>Modern data extraction at your fingertips.</p>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input type="text" id="url-input" placeholder="Enter target URL (e.g., https://example.com)" autocomplete="off">
+                <select id="type-select">
+                    <option value="generic">Generic Content</option>
+                    <option value="faculty">IOPB Faculty</option>
+                    <option value="research">Research Topics</option>
+                    <option value="jobs">Job Openings</option>
+                </select>
+                <button id="scrape-btn">Scrape Now</button>
+            </div>
+
+            <div id="status-message" class="status"></div>
+
+            <div class="results-container" id="results-container" style="display: none;">
+                <div class="results-header">
+                    <h2>Extracted Results</h2>
+                    <button id="download-btn">Download CSV</button>
+                </div>
+                <div class="table-wrapper">
+                    <table id="results-table">
+                        <thead>
+                            <tr id="table-head">
+                                <!-- Headers dynamically inserted -->
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows dynamically inserted -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Web Scrape Studio | Powered by Antigravity</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
